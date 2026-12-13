@@ -2,9 +2,9 @@ name: Backend tests
 
 on:
   push:
-    paths: ['Chattrix-Backend/**', 'seed-data/**', '.github/workflows/backend-tests.yml']
+    paths: ['threvo-backend/**', 'seed-data/**', '.github/workflows/backend-tests.yml']
   pull_request:
-    paths: ['Chattrix-Backend/**', 'seed-data/**', '.github/workflows/backend-tests.yml']
+    paths: ['threvo-backend/**', 'seed-data/**', '.github/workflows/backend-tests.yml']
 
 jobs:
   phpunit:
@@ -18,7 +18,7 @@ jobs:
         env:
           POSTGRES_USER: postgres
           POSTGRES_PASSWORD: postgres
-          POSTGRES_DB: chattrix_testing
+          POSTGRES_DB: threvo_testing
         ports: ['5432:5432']
         options: >-
           --health-cmd "pg_isready -U postgres"
@@ -28,7 +28,7 @@ jobs:
 
     defaults:
       run:
-        working-directory: Chattrix-Backend
+        working-directory: threvo-backend
 
     env:
       DB_HOST: 127.0.0.1
@@ -48,7 +48,7 @@ jobs:
       - uses: actions/cache@v4
         with:
           path: ~/.cache/composer
-          key: composer-${{ hashFiles('Chattrix-Backend/composer.lock') }}
+          key: composer-${{ hashFiles('threvo-backend/composer.lock') }}
 
       - run: composer install --no-interaction --prefer-dist --no-progress
 
