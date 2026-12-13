@@ -46,9 +46,11 @@ yarn-error.log*
 /learning-docs-system/
 **/AGENTS.md
 **/CLAUDE.md
-Chattrix-Backend/.agents/
-Chattrix-Backend/.claude/
-Chattrix-Backend/.cursor/
-Chattrix-Backend/.codex/
-Chattrix-Backend/.mcp.json
-Chattrix-Backend/boost.json
+threvo-backend/.agents/
+threvo-backend/.claude/
+threvo-backend/.cursor/
+threvo-backend/.codex/
+threvo-backend/.mcp.json
+threvo-backend/boost.json
+
+/.idea/

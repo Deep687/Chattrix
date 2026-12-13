@@ -1,27 +1,16 @@
 <p align="center">
-  <img src=".github/assets/banner.png" width="100%" alt="Chattrix — ask your company's policies, get answers with citations">
+  <img src=".github/assets/banner.png" width="100%" alt="Threvo — ask your company's policies, get answers with citations">
 </p>
 
-# Chattrix — AI Workspace Knowledge Base
+# Threvo — AI Workspace Knowledge Base
 
 A full-stack document knowledge platform built with **Next.js, React, TypeScript, Laravel and PostgreSQL**. Teams create a **workspace**, upload their documents to it, and ask questions in plain English that are answered using *only that workspace's* documents, with citations.
 
 Retrieval is tenant-isolated by design: workspace membership gates every read, so one company's documents can never surface in another's answers.
 
-<table>
-<tr>
-<td width="33%"><img src=".github/assets/screenshot-workspaces.png" alt="Workspace list"></td>
-<td width="33%"><img src=".github/assets/screenshot-workspace.png" alt="Workspace detail with members and pending invitations"></td>
-<td width="33%"><img src=".github/assets/architecture.png" alt="Architecture: Browser to Next.js BFF to Laravel API to PostgreSQL"></td>
-</tr>
-<tr>
-<td align="center"><sub>Workspaces</sub></td>
-<td align="center"><sub>Members &amp; invitations</sub></td>
-<td align="center"><sub>Architecture</sub></td>
-</tr>
-</table>
+<img src=".github/assets/architecture.png" alt="Architecture: Browser to Next.js BFF to Laravel API to PostgreSQL">
 
-> **Name:** "Chattrix" = *chat with your knowledge base*. The app was previously a Reddit-style community platform; its auth, workspace, and membership foundations were kept and repurposed for the knowledge-base direction.
+> The app was previously a Reddit-style community platform; its auth, workspace, and membership foundations were kept and repurposed for the knowledge-base direction.
 
 ## Current Features
 
@@ -124,8 +113,8 @@ The planned RAG layer adds two outbound calls from Laravel — embeddings and ge
 
 ```text
 .
-+-- Chattrix-Backend/       Laravel API (auth, workspaces, invitations)
-+-- chattrix-frontend/      Next.js frontend and BFF route handlers
++-- threvo-backend/       Laravel API (auth, workspaces, invitations)
++-- threvo-frontend/      Next.js frontend and BFF route handlers
 +-- .github/assets/         README banner, screenshots, architecture diagram
 +-- package.json            Root Yarn workspace scripts
 +-- yarn.lock
@@ -137,27 +126,27 @@ The planned RAG layer adds two outbound calls from Laravel — embeddings and ge
 - Composer
 - Node.js 20+ (Next.js 16 requirement)
 - Yarn 4
-- PostgreSQL 17 (e.g. `brew install postgresql@17 && brew services start postgresql@17`, then `createdb chattrix`)
+- PostgreSQL 17 (e.g. `brew install postgresql@17 && brew services start postgresql@17`, then `createdb threvo`)
 - Laravel Herd is supported by the current local examples, but not required
 
 ## Environment
 
 ### Backend
 
-Configure `Chattrix-Backend/.env` with the usual Laravel values:
+Configure `threvo-backend/.env` with the usual Laravel values:
 
 ```env
-APP_NAME=Chattrix
+APP_NAME=Threvo
 APP_ENV=local
 APP_KEY=
 APP_DEBUG=true
-APP_URL=https://chattrix-backend.test
+APP_URL=https://threvo-backend.test
 FRONTEND_URL=http://localhost:3000
 
 DB_CONNECTION=pgsql
 DB_HOST=127.0.0.1
 DB_PORT=5432
-DB_DATABASE=chattrix
+DB_DATABASE=threvo
 DB_USERNAME=your_mac_user
 DB_PASSWORD=
 
@@ -176,17 +165,17 @@ GEMINI_EMBED_MODEL=text-embedding-004
 Generate the app key if needed:
 
 ```bash
-cd Chattrix-Backend
+cd threvo-backend
 php artisan key:generate
 ```
 
 ### Frontend
 
-Create `chattrix-frontend/.env.local`:
+Create `threvo-frontend/.env.local`:
 
 ```env
-BACKEND_URL=https://chattrix-backend.test
-NEXT_PUBLIC_BACKEND_URL=https://chattrix-backend.test
+BACKEND_URL=https://threvo-backend.test
+NEXT_PUBLIC_BACKEND_URL=https://threvo-backend.test
 
 # Set to 0 only in local development when Node fetch does not trust Herd's local CA.
 # Never set this in staging or production — it disables TLS verification entirely.
@@ -200,7 +189,7 @@ NODE_TLS_REJECT_UNAUTHORIZED=0
 Install backend dependencies and set up the database:
 
 ```bash
-cd Chattrix-Backend
+cd threvo-backend
 composer install
 php artisan migrate                        # or: php artisan migrate:fresh
 php artisan db:seed --class=DemoSeeder     # optional demo workspaces and users
@@ -217,7 +206,7 @@ yarn install
 Start the Laravel backend (or use Herd and point `BACKEND_URL` at the Herd site URL):
 
 ```bash
-cd Chattrix-Backend
+cd threvo-backend
 php artisan serve
 ```
 
@@ -227,7 +216,7 @@ Start the Next.js frontend from the repo root:
 yarn dev
 ```
 
-The frontend runs on `http://localhost:3000`. With the demo seeder run, sign in as `demo@chattrix.test` / `password`.
+The frontend runs on `http://localhost:3000`. With the demo seeder run, sign in as `demo@threvo.test` / `password`.
 
 ## API Overview
 
@@ -282,7 +271,7 @@ All auth routes are throttled at 6 requests/minute.
 
 ## Auth Summary
 
-Login is handled through `chattrix-frontend/app/api/auth/login/route.ts`. That route posts credentials to Laravel, receives the token payload, stores `access_token` and `refresh_token` as HttpOnly cookies, and returns only user-safe data to the browser.
+Login is handled through `threvo-frontend/app/api/auth/login/route.ts`. That route posts credentials to Laravel, receives the token payload, stores `access_token` and `refresh_token` as HttpOnly cookies, and returns only user-safe data to the browser.
 
 Laravel stores access tokens through Sanctum's `personal_access_tokens` table. Refresh tokens are random strings hashed with SHA-256 and kept in the custom `refresh_token` table. On refresh the presented token is invalidated and a new pair is issued, with the original login time carried forward so the absolute session lifetime still applies.
 
